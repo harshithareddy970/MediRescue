@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="mr-card p-4">
+                <h4 class="fw-bold text-primary mb-3">Create Your MediRescue Account</h4>
+                <form method="post">
+                    <div class="row g-3">
+                        <div class="col-md-6"><label class="form-label">Full Name</label><input name="full_name" class="form-control" required></div>
+                        <div class="col-md-6"><label class="form-label">Role</label>
+                            <select name="role" class="form-select" id="roleSel" onchange="toggleOrg()">
+                                <option value="patient">Patient</option>
+                                <option value="pharmacy">Pharmacy</option>
+                                <option value="blood_bank">Blood Bank</option>
+                                <option value="hospital">Hospital</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6"><label class="form-label">Email</label><input type="email" name="email" class="form-control" required></div>
+                        <div class="col-md-6"><label class="form-label">Phone</label><input name="phone" class="form-control" required></div>
+                        <div class="col-md-6"><label class="form-label">Password</label><input type="password" name="password" class="form-control" required></div>
+                        <div class="col-md-6"><label class="form-label">City</label><input name="city" class="form-control" value="Bengaluru" required></div>
+                        <div class="col-12"><label class="form-label">Address</label><input name="address" class="form-control" required></div>
+                        <div id="orgFields" class="row g-3 mt-0 d-none">
+                            <div class="col-md-6"><label class="form-label">Organization Name</label><input name="org_name" class="form-control"></div>
+                            <div class="col-md-6"><label class="form-label">License / Registration No.</label><input name="license_no" class="form-control"></div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary w-100 mt-4" type="submit">Register</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+function toggleOrg(){
+    const r = document.getElementById('roleSel').value;
+    document.getElementById('orgFields').classList.toggle('d-none', r==='patient');
+}
+</script>
+{% endblock %}
